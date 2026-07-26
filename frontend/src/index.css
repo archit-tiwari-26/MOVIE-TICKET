@@ -1,0 +1,211 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* ── Design tokens ────────────────────────────────────────────────────────── */
+:root {
+  --color-bg:           #0f1117;
+  --color-surface:      #1a1d27;
+  --color-border:       #2a2d3a;
+  --color-text:         #e8eaf0;
+  --color-muted:        #8b8fa8;
+  --color-accent:       #6366f1;
+  --color-accent-hover: #4f46e5;
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ── Layout utilities ─────────────────────────────────────────────────────── */
+.page-container {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+@media (min-width: 640px)  { .page-container { padding: 0 1.5rem; } }
+@media (min-width: 1024px) { .page-container { padding: 0 2rem;   } }
+
+.section-title { font-size: 1.5rem; font-weight: 600; color: var(--color-text); }
+.divider       { border-top: 1px solid var(--color-border); }
+
+/* ── Card ─────────────────────────────────────────────────────────────────── */
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+}
+.card-hover {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  transition: border-color 0.15s;
+}
+.card-hover:hover { border-color: rgba(99, 102, 241, 0.5); }
+
+/* ── Buttons ──────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn:focus-visible { box-shadow: 0 0 0 2px var(--color-accent); }
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) { background-color: var(--color-accent-hover); }
+
+.btn-secondary {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+.btn-secondary:hover:not(:disabled) { background-color: #22253a; }
+
+.btn-danger {
+  background-color: #dc2626;
+  color: #fff;
+}
+.btn-danger:hover:not(:disabled) { background-color: #b91c1c; }
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--color-muted);
+}
+.btn-ghost:hover:not(:disabled) { color: var(--color-text); background-color: var(--color-surface); }
+
+.btn-sm {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.75rem;
+}
+
+/* ── Form inputs ──────────────────────────────────────────────────────────── */
+.input {
+  width: 100%;
+  padding: 0.625rem 1rem;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--color-text);
+  outline: none;
+  transition: border-color 0.15s;
+}
+.input::placeholder { color: var(--color-muted); }
+.input:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+select.input { cursor: pointer; }
+
+.label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.375rem;
+}
+
+/* ── Badges ───────────────────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.625rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.badge-indigo { background-color: rgba(99,102,241,0.15); color: #818cf8; }
+.badge-green  { background-color: rgba(34,197,94,0.15);  color: #4ade80; }
+.badge-yellow { background-color: rgba(245,158,11,0.15); color: #fbbf24; }
+.badge-red    { background-color: rgba(239,68,68,0.15);  color: #f87171; }
+.badge-gray   { background-color: rgba(255,255,255,0.05);color: var(--color-muted); }
+
+/* ── Seat map ─────────────────────────────────────────────────────────────── */
+.seat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.25rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.1s, border-color 0.1s;
+  user-select: none;
+  border: 1px solid transparent;
+}
+.seat-available {
+  background-color: #1e2235;
+  color: var(--color-muted);
+  border-color: var(--color-border);
+}
+.seat-available:hover {
+  background-color: rgba(99,102,241,0.2);
+  border-color: var(--color-accent);
+  color: #a5b4fc;
+}
+.seat-selected {
+  background-color: var(--color-accent);
+  color: #fff;
+  border-color: #818cf8;
+}
+.seat-booked {
+  background-color: #2a1515;
+  color: #dc2626;
+  border-color: rgba(153,27,27,0.5);
+  cursor: not-allowed;
+}
+.seat-locked {
+  background-color: #2a2510;
+  color: #d97706;
+  border-color: rgba(120,80,0,0.5);
+  cursor: not-allowed;
+}
+.seat-pending {
+  background-color: #1f2115;
+  color: #f97316;
+  border-color: rgba(120,60,0,0.5);
+  cursor: not-allowed;
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar           { width: 5px; height: 5px; }
+::-webkit-scrollbar-track     { background: var(--color-bg); }
+::-webkit-scrollbar-thumb     { background: var(--color-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3a3d4a; }
+
+/* ── Spinner ──────────────────────────────────────────────────────────────── */
+@keyframes spin { to { transform: rotate(360deg); } }
+.animate-spin { animation: spin 0.75s linear infinite; }

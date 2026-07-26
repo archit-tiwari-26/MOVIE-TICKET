@@ -1,0 +1,67 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Root .gitignore — Movie Ticket Booking System
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment Variables & Secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Build Artifacts & Output
+dist/
+**/dist/
+dist-ssr/
+**/dist-ssr/
+build/
+**/build/
+*.tsbuildinfo
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# System & OS Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE & Editor Settings
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.swo
+*.sublime-workspace
+*.sublime-project
+
+# Prisma & Database Artifacts
+*.db
+*.sqlite
+*.sqlite-journal
+
+# Testing & Coverage
+coverage/
+**/coverage/
+.nyc_output/
+
+# Temporary & Cache Folders
+.cache/
+.parcel-cache/
+.eslintcache
+.vite/
