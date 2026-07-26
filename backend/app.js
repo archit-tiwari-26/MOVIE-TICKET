@@ -40,23 +40,9 @@ if (process.env.NODE_ENV === "production") {
 
 // ─── CORS ─────────────────────────────────────────────────────────────────────
 // Must come BEFORE Helmet so pre-flight OPTIONS responses include CORS headers
-const allowedOrigins = [
-  process.env.CLIENT_URL,
-  "http://localhost:5173",
-  "http://localhost:5174",
-  "http://localhost:3000",
-  "http://127.0.0.1:5173",
-].filter(Boolean);
-
 app.use(
   cors({
-    origin: (origin, callback) => {
-      // Allow requests with no origin (curl, Postman, server-to-server)
-      if (!origin || allowedOrigins.includes(origin) || process.env.NODE_ENV === "development") {
-        return callback(null, true);
-      }
-      return callback(new Error("CORS policy violation"), false);
-    },
+    origin:         true, // Dynamically reflects requesting origin (handles Vercel previews & production)
     credentials:    true,
     methods:        ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
