@@ -26,7 +26,8 @@ export default function RegisterPage() {
       login(res.data.user, res.data.token);
       navigate("/");
     } catch (err) {
-      setError(err.response?.data?.message || "Registration failed. Please try again.");
+      const serverMsg = err.response?.data?.errors?.[0]?.message || err.response?.data?.message || "Registration failed. Please try again.";
+      setError(serverMsg);
     } finally {
       setLoading(false);
     }

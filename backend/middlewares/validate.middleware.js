@@ -33,8 +33,8 @@ const validate = (req, res, next) => {
       message: err.msg,
     }));
 
-    // Attach to a plain Error so our errorHandler can read err.errors
-    const error    = new Error("Validation failed");
+    const firstMsg = errors[0]?.message || "Validation failed";
+    const error    = new Error(firstMsg);
     error.status   = 422;
     error.errors   = errors;
 

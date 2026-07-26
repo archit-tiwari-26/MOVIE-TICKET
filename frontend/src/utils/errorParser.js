@@ -42,11 +42,11 @@ export function parseError(err, fallback = "An unexpected error occurred.") {
 
   const { status, data } = err.response;
 
-  // Server sent a specific message — always prefer it
+  // Server sent a specific message — prefer field-level detail if available
   const serverMsg =
+    (Array.isArray(data?.errors) ? (data.errors[0]?.message || data.errors[0]?.msg) : null) ||
     data?.message ||
-    data?.error  ||
-    (Array.isArray(data?.errors) ? data.errors[0]?.msg : null);
+    data?.error;
 
   if (serverMsg) return serverMsg;
 
