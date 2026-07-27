@@ -153,7 +153,10 @@ export default function AdminDashboard() {
     setSubmitting(true);
     setFormMsg("");
     try {
-      await adminService.createShowtime(newShowtime);
+      // Convert datetime-local value (local time, no tz) → full ISO string (with UTC offset)
+      // so the backend receives "2026-07-27T10:00:00.000Z" instead of "2026-07-27T15:30"
+      const startTimeISO = new Date(newShowtime.startTime).toISOString();
+      await adminService.createShowtime({ ...newShowtime, startTime: startTimeISO });
       setFormMsg("✓ Showtime created successfully.");
       setNewShowtime({ movieId: "", screenId: "", startTime: "" });
       const sh = await adminService.getShowtimes({ limit: 50 });
