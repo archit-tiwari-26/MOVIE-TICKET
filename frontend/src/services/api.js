@@ -41,8 +41,17 @@ adminApi.interceptors.request.use(attachToken, (err) => Promise.reject(err));
 
 let _sessionExpiredFired = false; // prevent duplicate redirects
 
+const AUTH_CREDENTIAL_URL_RE = /(^|\/)auth\/(login|signup|register)(\?|$)/;
+
 function handleResponseError(error) {
-  if (error.response?.status === 401 && !_sessionExpiredFired) {
+  const requestUrl = error.config?.url || "";
+  const isAuthCredentialRequest = AUTH_CREDENTIAL_URL_RE.test(requestUrl);
+
+  if (
+    error.response?.status === 401 &&
+    !isAuthCredentialRequest &&
+    !_sessionExpiredFired
+  ) {
     _sessionExpiredFired = true;
 
     // Clear stored token
